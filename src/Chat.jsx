@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import AppHeader from "./AppHeader";
 
 const INITIAL_OPENER = "Welcome to RiverRush! Which adventure are you interested in?";
 const MISSED_CALL_OPENER = "Sorry we missed your call, how can I help?";
@@ -77,16 +78,17 @@ export default function Chat() {
 
   return (
     <main className="page chat">
-      <header>
-        <h1>RiverRush Adventures</h1>
-        <span className="concept">concept</span>
-      </header>
+      <AppHeader
+        title="RiverRush Adventures"
+        badge="concept"
+        subtitle="Enquiry assistant"
+      />
 
-      <details>
+      <details className="demo-panel">
         <summary>Demo tools</summary>
-        <div className="demo-tools" style={{ display: "flex", flexWrap: "wrap", gap: "8px", padding: "8px 0" }}>
-          <label>
-            Customer:{" "}
+        <div className="demo-tools">
+          <label className="demo-field">
+            <span>Customer</span>
             <select
               value={customerId}
               onChange={(e) => setCustomerId(e.target.value)}
@@ -98,29 +100,36 @@ export default function Chat() {
             </select>
           </label>
 
-          <button type="button" onClick={handleSimulateMissedCall} disabled={sending}>
+          <button
+            type="button"
+            className="btn-secondary"
+            onClick={handleSimulateMissedCall}
+            disabled={sending}
+          >
             Simulate missed call
           </button>
 
-          <span>
-            Hours:{" "}
-            {[
-              { label: "In", value: "in" },
-              { label: "Out", value: "out" },
-              { label: "Auto", value: null },
-            ].map((opt) => (
-              <button
-                key={opt.label}
-                type="button"
-                onClick={() => setDemoHours(opt.value)}
-                disabled={sending}
-                aria-pressed={demoHours === opt.value}
-                style={{ fontWeight: demoHours === opt.value ? "bold" : "normal", marginRight: "4px" }}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </span>
+          <div className="demo-field">
+            <span>Hours</span>
+            <div className="segmented" role="group" aria-label="Operating hours override">
+              {[
+                { label: "In", value: "in" },
+                { label: "Out", value: "out" },
+                { label: "Auto", value: null },
+              ].map((opt) => (
+                <button
+                  key={opt.label}
+                  type="button"
+                  className="segmented-btn"
+                  onClick={() => setDemoHours(opt.value)}
+                  disabled={sending}
+                  aria-pressed={demoHours === opt.value}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </details>
 
@@ -129,38 +138,29 @@ export default function Chat() {
           <li
             key={idx}
             className={`bubble ${msg.role === "user" ? "user" : "assistant"}`}
-            style={{
-              alignSelf: msg.role === "user" ? "flex-end" : "flex-start",
-              background: msg.role === "user" ? "#dcf8c6" : "#ffffff",
-              marginLeft: msg.role === "user" ? "auto" : "0",
-              maxWidth: "82%",
-            }}
           >
             <div>{msg.content}</div>
             {msg.needs_owner && (
-              <div style={{ fontSize: "0.75rem", opacity: 0.75, marginTop: "4px" }}>
-                Handed off to owner
-              </div>
+              <div className="bubble-badge">Handed off to owner</div>
             )}
           </li>
         ))}
         {sending && (
-          <li className="bubble assistant" style={{ opacity: 0.7 }}>
-            Typing…
-          </li>
+          <li className="bubble assistant bubble-typing">Typing…</li>
         )}
         <div ref={endRef} />
       </ul>
 
       {error && (
-        <p role="alert" style={{ color: "#b91c1c", fontSize: "0.875rem", margin: "4px 12px" }}>
+        <p role="alert" className="status-alert">
           {error}
         </p>
       )}
 
-      <div style={{ padding: "0 12px 6px" }}>
+      <div className="quick-actions">
         <button
           type="button"
+          className="btn-secondary"
           onClick={() => sendMessage("I want to talk to a person")}
           disabled={sending}
         >
@@ -177,7 +177,7 @@ export default function Chat() {
           onChange={(e) => setInput(e.target.value)}
           disabled={sending}
         />
-        <button type="submit" disabled={sending || !input.trim()}>
+        <button type="submit" className="btn-primary" disabled={sending || !input.trim()}>
           {sending ? "Sending..." : "Send"}
         </button>
       </form>
