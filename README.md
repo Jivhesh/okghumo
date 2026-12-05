@@ -1,22 +1,25 @@
-# OkGhumo · Stage 1
+# OkGhumo · RiverRush Adventures
 
-Two static screens for the fictional RiverRush Adventures in Rishikesh.
+## What it is
+An AI enquiry assistant and owner handoff dashboard for a fictional adventure operator (**RiverRush Adventures**, Rishikesh). It answers customer questions strictly from live operator/activity/slot data, remembers customer preferences across conversations, and escalates requests that need the owner.
 
-## Run locally
+## How to run
+1. Use Node.js `>=22.22.0`.
+2. Run `npm install` and `npm run dev` (or deploy to Vercel with `npm run build` / `dist`).
+3. Apply `supabase/schema.sql` and `supabase/seed.sql` in the Supabase SQL Editor.
 
-Use Node.js 22.22 or newer. Run `npm install` and `npm run dev`.
-For a production preview, run `npm run build` and `npm run preview`.
-Stage 1 runs with all four values in `.env.example` empty.
+## Environment variables
+Set these in `.env.local` (local) and Vercel **Settings -> Environment Variables** (server-side only, never exposed to `src/`):
+- `GEMINI_API_KEY` — Google AI Studio API key
+- `GEMINI_MODEL` — Gemini model ID (e.g. `gemini-3-flash-preview`)
+- `SUPABASE_URL` — Supabase project URL
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase `service_role` / secret key
 
-## Deploy
+## What is "concept"
+- Fictional operator, activities, slots, and customer profiles (`aarav`, `meera`, `rohan`) with no real phone numbers or payments.
+- **Demo tools** on `/chat` (customer switcher, simulated missed call, and `In`/`Out`/`Auto` office hours override) for demonstrating Saturday rush scenarios.
 
-Import the project root into Vercel on the free Hobby plan. Use the Vite
-preset, build command `npm run build`, and output directory `dist`.
-
-## Check on a phone
-
-Open the deployed URL. The home page should redirect to `/chat`. Expand
-Demo tools, type a message and tap Send. The sample bubble should stay
-in place and the draft should remain in the input. Open `/dashboard`
-directly and refresh. Needs you should appear first, with one card in
-each section.
+## What is not built yet
+- Real WhatsApp Business / telephony webhook integration (simulated via `/chat` and "Simulate missed call").
+- Real payment gateway or confirmed booking lock-in (assistant only notes requests).
+- Operator authentication/login on `/dashboard` (open demo view).
