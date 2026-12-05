@@ -1,10 +1,14 @@
 import React from "react";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 export default function Dashboard() {
   return (
     <main className="page dashboard">
       <header>
-        <h1>RiverRush · Saturday 8 pm</h1>
+        <div className="header-title">
+          <h1>RiverRush · Saturday 8 pm</h1>
+        </div>
+        <ThemeSwitcher />
       </header>
       <section>
         <h2>Needs you</h2>

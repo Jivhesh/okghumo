@@ -1,11 +1,15 @@
 import React from "react";
+import ThemeSwitcher from "./ThemeSwitcher";
 
 export default function Chat() {
   return (
     <main className="page chat">
       <header>
-        <h1>RiverRush Adventures</h1>
-        <span className="concept">concept</span>
+        <div className="header-title">
+          <h1>RiverRush Adventures</h1>
+          <span className="concept">concept</span>
+        </div>
+        <ThemeSwitcher />
       </header>
       <details>
         <summary>Demo tools</summary>
