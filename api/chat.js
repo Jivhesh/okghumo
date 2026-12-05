@@ -1,0 +1,263 @@
+import { buildSystemPrompt } from './_assistantPrompt.js';
+
+const VALID_STATUSES = new Set(['answered', 'open', 'needs_owner', 'done']);
+
+function getKolkataHHMM() {
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).formatToParts(new Date());
+  const hour = parts.find((p) => p.type === 'hour')?.value ?? '00';
+  const minute = parts.find((p) => p.type === 'minute')?.value ?? '00';
+  return `${hour}:${minute}`;
+}
+
+function isOfficeOpen(operator, demoHours) {
+  if (demoHours === 'in') return true;
+  if (demoHours === 'out') return false;
+  const now = getKolkataHHMM();
+  const open = String(operator.office_open).slice(0, 5);
+  const close = String(operator.office_close).slice(0, 5);
+  return now >= open && now < close;
+}
+
+function stripCodeFences(text) {
+  return String(text || '')
+    .trim()
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+}
+
+function safeParseModelJson(rawText) {
+  try {
+    const parsed = JSON.parse(stripCodeFences(rawText));
+    if (parsed && typeof parsed === 'object' && typeof parsed.reply === 'string') {
+      return parsed;
+    }
+  } catch {
+    // Fall through to graceful fallback
+  }
+  return null;
+}
+
+async function supabaseFetch(path, { method = 'GET', body, prefer } = {}) {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const headers = {
+    apikey: key,
+    Authorization: `Bearer ${key}`,
+    'Content-Type': 'application/json',
+  };
+  if (prefer) headers.Prefer = prefer;
+
+  const res = await fetch(`${url}/rest/v1/${path}`, {
+    method,
+    headers,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Supabase ${method} ${path} failed (${res.status}): ${errText}`);
+  }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+async function callGeminiWithRetry({ systemPrompt, history, message }) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+
+  const contents = [];
+  if (Array.isArray(history)) {
+    for (const item of history.slice(-10)) {
+      if (!item || typeof item.content !== 'string') continue;
+      contents.push({
+        role: item.role === 'assistant' ? 'model' : 'user',
+        parts: [{ text: item.content }],
+      });
+    }
+  }
+  contents.push({ role: 'user', parts: [{ text: message }] });
+
+  const payload = {
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents,
+    generationConfig: {
+      temperature: 0.3,
+      responseMimeType: 'application/json',
+    },
+  };
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    if (res.status === 429 && attempt === 0) {
+      await new Promise((r) => setTimeout(r, 600));
+      continue;
+    }
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      throw new Error(`Gemini error (${res.status}): ${errText}`);
+    }
+
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
+    return text;
+  }
+
+  throw new Error('Gemini rate limited after retry');
+}
+
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const {
+    customerId = 'aarav',
+    message,
+    history = [],
+    source = 'chat',
+    demoHours = null,
+  } = req.body || {};
+
+  if (!message || typeof message !== 'string') {
+    return res.status(400).json({ reply: 'Please enter a message so I can help.', needs_owner: false });
+  }
+
+  try {
+    const today = new Date().toISOString().slice(0, 10);
+    const weekOut = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+
+    const [operators, activities, slots, customers] = await Promise.all([
+      supabaseFetch('operator?id=eq.1&limit=1'),
+      supabaseFetch('activities?order=id.asc'),
+      supabaseFetch(`slots?slot_date=gte.${today}&slot_date=lte.${weekOut}&order=slot_date.asc,start_time.asc`),
+      supabaseFetch(`customers?id=eq.${encodeURIComponent(customerId)}&limit=1`),
+    ]);
+
+    const operator = operators?.[0];
+    if (!operator) {
+      return res.status(200).json({
+        reply: 'Sorry, our activity details are being updated right now. Please try again shortly.',
+        needs_owner: false,
+      });
+    }
+
+    let customer = customers?.[0];
+    if (!customer) {
+      const created = await supabaseFetch('customers', {
+        method: 'POST',
+        prefer: 'return=representation',
+        body: { id: customerId, name: customerId, preferences: {} },
+      });
+      customer = created?.[0] || { id: customerId, name: customerId, preferences: {} };
+    }
+
+    const isOpen = isOfficeOpen(operator, demoHours);
+    const systemPrompt = buildSystemPrompt({
+      operator,
+      activities: activities || [],
+      slots: slots || [],
+      preferences: customer.preferences || {},
+      isOpen,
+    });
+
+    const rawModelText = await callGeminiWithRetry({ systemPrompt, history, message });
+    const parsed = safeParseModelJson(rawModelText);
+
+    let reply =
+      parsed?.reply ||
+      'Thanks for reaching out! Our team has noted your message and will get back to you shortly.';
+    let wantsHuman = Boolean(parsed?.wants_human);
+    const enquiryMeta = parsed?.enquiry && typeof parsed.enquiry === 'object' ? parsed.enquiry : {};
+    let status = VALID_STATUSES.has(enquiryMeta.status) ? enquiryMeta.status : 'answered';
+    let needsOwner = status === 'needs_owner';
+    let handoffReason = needsOwner ? 'No direct alternative available' : null;
+
+    if (wantsHuman) {
+      const openHHMM = String(operator.office_open).slice(0, 5);
+      reply = isOpen
+        ? `Of course — I've noted your request, and the owner will reply shortly (usually within ${operator.typical_reply_minutes} minutes).`
+        : `Our office is closed right now, so I've noted your request and the owner will reply when the office opens at ${openHHMM}.`;
+      needsOwner = true;
+      status = 'needs_owner';
+      handoffReason = 'Customer requested to speak with a person';
+    }
+
+    // Merge memory_update into customers.preferences
+    const memoryUpdate =
+      parsed?.memory_update && typeof parsed.memory_update === 'object' && !Array.isArray(parsed.memory_update)
+        ? parsed.memory_update
+        : null;
+
+    if (memoryUpdate && Object.keys(memoryUpdate).length > 0) {
+      const mergedPreferences = { ...(customer.preferences || {}), ...memoryUpdate };
+      await supabaseFetch(`customers?id=eq.${encodeURIComponent(customerId)}`, {
+        method: 'PATCH',
+        body: { preferences: mergedPreferences },
+      });
+    }
+
+    // Upsert ONE enquiry per customer conversation (no duplicates)
+    const existingEnquiries = await supabaseFetch(
+      `enquiries?customer_id=eq.${encodeURIComponent(customerId)}&limit=1`
+    );
+    const existingEnquiry = existingEnquiries?.[0];
+    const enquiryPayload = {
+      customer_id: customerId,
+      source: source === 'missed_call' ? 'missed_call' : 'chat',
+      asked: enquiryMeta.asked ?? message.slice(0, 200),
+      promised: enquiryMeta.promised ?? null,
+      alternative_offered: enquiryMeta.alternative_offered ?? null,
+      status,
+      needs_owner: needsOwner,
+      handoff_reason: handoffReason,
+    };
+
+    let enquiryId;
+    if (existingEnquiry) {
+      await supabaseFetch(`enquiries?id=eq.${existingEnquiry.id}`, {
+        method: 'PATCH',
+        body: enquiryPayload,
+      });
+      enquiryId = existingEnquiry.id;
+    } else {
+      const inserted = await supabaseFetch('enquiries', {
+        method: 'POST',
+        prefer: 'return=representation',
+        body: enquiryPayload,
+      });
+      enquiryId = inserted?.[0]?.id;
+    }
+
+    // Save both user and assistant messages
+    if (enquiryId) {
+      await supabaseFetch('messages', {
+        method: 'POST',
+        body: [
+          { enquiry_id: enquiryId, role: 'user', content: message },
+          { enquiry_id: enquiryId, role: 'assistant', content: reply },
+        ],
+      });
+    }
+
+    return res.status(200).json({ reply, needs_owner: needsOwner });
+  } catch (err) {
+    console.error('api/chat error:', err);
+    return res.status(200).json({
+      reply: 'Sorry, I ran into a quick hiccup. Please try again in a moment!',
+      needs_owner: false,
+    });
+  }
+}
