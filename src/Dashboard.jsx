@@ -253,7 +253,19 @@ export default function Dashboard() {
 
   const { theme, corners } = useTheme();
   return (
-    <div className={`erp-shell page theme-${theme} corners-${corners}`} style={{ backgroundAttachment: "fixed" }}>
+    <div
+      className={`erp-shell page theme-${theme} corners-${corners}`}
+      style={{
+        backgroundAttachment: "fixed",
+        color: "#f8fafc",
+        "--bg-page": "rgba(15, 23, 42, 0.72)",
+        "--bg-card": "rgba(20, 24, 34, 0.85)",
+        "--bg-surface": "rgba(20, 24, 34, 0.85)",
+        "--text-primary": "#f8fafc",
+        "--text-secondary": "#cbd5e1",
+        "--border-default": "1px solid rgba(255, 255, 255, 0.14)",
+      }}
+    >
       <aside className="erp-sidebar" aria-label="Primary navigation">
         <div>
           <div style={{ fontSize: "20px", fontWeight: 700, color: "var(--brand-accent)" }}>
