@@ -336,7 +336,7 @@ export default function Dashboard() {
             </p>
           </div>
           <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
-            <button type="button" className="erp-pill-link" onClick={fetchDashboard} style={{ cursor: "pointer" }}>
+            <button type="button" className="erp-pill-link" onClick={loadDashboard} style={{ cursor: "pointer" }}>
               ↻ Refresh
             </button>
             <Link to="/mom-mode" className="erp-pill-link">
