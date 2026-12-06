@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
-import { ThemeToggleButton } from "./ThemeSettings";
+import { ThemeToggle } from "./ThemeSettings";
 
 const CHECKPOINTS = [
   {
@@ -126,7 +126,7 @@ export default function MomMode() {
           <Link to="/dashboard" className="nav-pill">
             Operator ERP
           </Link>
-          <ThemeToggleButton />
+          <ThemeToggle />
         </div>
       </header>
 
