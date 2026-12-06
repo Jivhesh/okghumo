@@ -70,6 +70,7 @@ export default function MomMode() {
   const camperName = searchParams.get("name") || "Aarav";
   const activity = searchParams.get("activity") || "River Rafting (16 km)";
 
+  const [viewMode, setViewMode] = useState("parent");
   const [completedIndex, setCompletedIndex] = useState(0);
   const [copied, setCopied] = useState(false);
   const [lastUpdated, setLastUpdated] = useState(() =>
@@ -112,6 +113,13 @@ export default function MomMode() {
           </div>
         </div>
         <div className="top-actions">
+          <button
+            type="button"
+            className="nav-pill"
+            onClick={() => setViewMode(viewMode === "parent" ? "operator" : "parent")}
+          >
+            {viewMode === "parent" ? "🛠️ Switch to Operator POV" : "💛 Switch to Parent POV"}
+          </button>
           <Link to="/chat" className="nav-pill">
             ← Back to Chat
           </Link>
@@ -179,33 +187,35 @@ export default function MomMode() {
           </div>
         </section>
 
-        {/* Operator Tap Controls (Demo) */}
-        <section className="card" style={{ padding: "1.1rem", borderRadius: "16px", background: "var(--card-bg, rgba(20, 24, 34, 0.85))", border: "1px solid var(--border-color, rgba(255,255,255,0.12))" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-            <div>
-              <strong>Operator Checkpoint Controls</strong>
-              <span style={{ marginLeft: "0.5rem", fontSize: "0.85rem", opacity: 0.75 }}>
-                Tap a checkpoint to update Mom&apos;s screen live
-              </span>
+        {/* Operator Tap Controls (Operator POV) */}
+        {viewMode === "operator" && (
+          <section className="card" style={{ padding: "1.1rem", borderRadius: "16px", background: "var(--card-bg, rgba(20, 24, 34, 0.85))", border: "1px solid var(--border-color, rgba(255,255,255,0.12))" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+              <div>
+                <strong>Operator POV · Checkpoint Controls</strong>
+                <span style={{ marginLeft: "0.5rem", fontSize: "0.85rem", opacity: 0.75 }}>
+                  Tap a checkpoint to update Mom&apos;s screen live
+                </span>
+              </div>
+              <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                {CHECKPOINTS.map((cp, idx) => (
+                  <button
+                    key={cp.id}
+                    type="button"
+                    className="nav-pill"
+                    onClick={() => handleTapCheckpoint(idx)}
+                    style={{
+                      fontWeight: idx === completedIndex ? 700 : 500,
+                      outline: idx === completedIndex ? "2px solid #22c55e" : "none",
+                    }}
+                  >
+                    {cp.emoji} {cp.label}
+                  </button>
+                ))}
+              </div>
             </div>
-            <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
-              {CHECKPOINTS.map((cp, idx) => (
-                <button
-                  key={cp.id}
-                  type="button"
-                  className="nav-pill"
-                  onClick={() => handleTapCheckpoint(idx)}
-                  style={{
-                    fontWeight: idx === completedIndex ? 700 : 500,
-                    outline: idx === completedIndex ? "2px solid #22c55e" : "none",
-                  }}
-                >
-                  {cp.emoji} {cp.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Meme, GIF & Sticker Reaction */}
         <section className="card" style={{ padding: "1.25rem", borderRadius: "16px", background: "var(--card-bg, rgba(20, 24, 34, 0.85))", border: "1px solid var(--border-color, rgba(255,255,255,0.12))" }}>
