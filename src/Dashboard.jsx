@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
+import { ThemeToggle } from "./ThemeSettings";
 import "./theme.css";
 
 function formatTime(timeStr) {
@@ -292,6 +293,14 @@ export default function Dashboard() {
           >
             <span>Live Slots</span>
           </button>
+
+          <Link to="/mom-mode" className="erp-nav-item" style={{ textDecoration: "none" }}>
+            <span>💛 Mom Mode</span>
+          </Link>
+
+          <div style={{ marginTop: "8px" }}>
+            <ThemeToggle />
+          </div>
 
           <button
             type="button"
