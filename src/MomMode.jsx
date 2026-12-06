@@ -101,7 +101,7 @@ export default function MomMode() {
   }
 
   return (
-    <div className="page-shell">
+    <div className="page-shell" style={{ color: "#f8fafc" }}>
       <header className="top-bar">
         <div className="brand-block">
           <span className="brand-badge">MOM MODE 💛</span>
