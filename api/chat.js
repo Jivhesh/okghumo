@@ -209,7 +209,27 @@ export default async function handler(req, res) {
 
     let fallbackReply = defaultReplies[(Array.isArray(history) ? history.length : 0) % defaultReplies.length];
 
-    if (/\b(sad|upset|bored|depressed|happy|cheer)\b/.test(lowerMsg)) {
+    const ageMatch = lowerMsg.match(/\b(\d{1,2})\s*(?:year|yr|yrs|years)\s*(?:old)?\b/);
+    const mentionedAge = ageMatch ? Number(ageMatch[1]) : null;
+    const matchedActivity = (activities || []).find((a) =>
+      lowerMsg.includes(a.name.toLowerCase()) ||
+      (a.id && lowerMsg.includes(a.id.toLowerCase())) ||
+      (lowerMsg.includes('rafting') && a.name.toLowerCase().includes('rafting')) ||
+      (lowerMsg.includes('bungee') && a.name.toLowerCase().includes('bungee')) ||
+      (lowerMsg.includes('camping') && a.name.toLowerCase().includes('camping')) ||
+      (lowerMsg.includes('trek') && a.name.toLowerCase().includes('trek'))
+    );
+
+    if (mentionedAge !== null && matchedActivity && matchedActivity.min_age && mentionedAge < matchedActivity.min_age) {
+      const altActivities = (activities || [])
+        .filter((a) => !a.min_age || mentionedAge >= a.min_age)
+        .slice(0, 2)
+        .map((a) => `${a.name} (₹${a.price_inr}, min age ${a.min_age || 'all ages'})`)
+        .join(' or ');
+      fallbackReply = isHinglish
+        ? `Thank you for asking! Safety rules ke hisaab se ${matchedActivity.name} ke liye minimum age ${matchedActivity.min_age} years hai, isliye ${mentionedAge} saal ke bacche ke liye yeh allow nahi hai. Lekin aap ${altActivities || 'Riverside Camping'} try kar sakte hain! Kaunsa slot check karein?`
+        : `Thanks for checking! For safety, ${matchedActivity.name} has a strict minimum age of ${matchedActivity.min_age} years, so a ${mentionedAge}-year-old can't join that one. However, they'd be welcome for ${altActivities || 'Riverside Camping'}! Would you like to check slots for that instead?`;
+    } else if (/\b(sad|upset|bored|depressed|happy|cheer)\b/.test(lowerMsg)) {
       fallbackReply = isHinglish
         ? `Arre yaar, tension mat lo! Ekdum mast Rafting ya Bungee try karo — saara stress paani mein beh jayega 😂. Bolo, kaunsa slot book karein?`
         : `Aww, don't be sad! Nothing fixes a bad mood faster than screaming on a zipline or splashing in the rapids 😂. Want me to check our next open slot for you?`;
