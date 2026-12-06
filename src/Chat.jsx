@@ -424,6 +424,10 @@ export default function Chat() {
           }}
           style={{
             padding: "0.25rem 0.5rem",
+            borderRadius: "6px",
+            border: "1px solid var(--line)",
+            background: "var(--surface, #ffffff)",
+            color: "var(--ink, #0f172a)",
             borderRadius: "0.375rem",
             border: "1px solid var(--line)",
             background: "#ffffff",
