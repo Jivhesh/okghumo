@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 import { ThemeSettingsPanel, ThemeToggle, useTheme } from "./ThemeSettings";
 
 const INITIAL_OPENER = "Welcome to RiverRush! Which adventure are you interested in?";
@@ -484,6 +485,9 @@ export default function Chat() {
 
       <div className="chat-dock">
         <div className="quick-action-bar">
+          <Link to="/mom-mode" className="quick-action-btn" style={{ textDecoration: "none" }}>
+            💛 Mom Mode
+          </Link>
           <span className="media-limit-hint">Photos up to 5 MB · Voice mic supported</span>
         </div>
 
