@@ -335,9 +335,17 @@ export default function Dashboard() {
               AI Frontdesk · RiverRush Adventures
             </p>
           </div>
-          <Link to="/chat" className="erp-pill-link">
-            Open Customer Chat ↗
-          </Link>
+          <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+            <button type="button" className="erp-pill-link" onClick={fetchDashboard} style={{ cursor: "pointer" }}>
+              ↻ Refresh
+            </button>
+            <Link to="/mom-mode" className="erp-pill-link">
+              💛 Mom Mode
+            </Link>
+            <Link to="/chat" className="erp-pill-link">
+              Open Customer Chat ↗
+            </Link>
+          </div>
         </div>
 
         {banner && (
