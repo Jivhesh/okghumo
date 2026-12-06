@@ -493,6 +493,9 @@ export default function Chat() {
           <Link to="/mom-mode" className="quick-action-btn" style={{ textDecoration: "none" }}>
             💛 Mom Mode
           </Link>
+          <Link to="/dashboard" className="quick-action-btn" style={{ textDecoration: "none" }}>
+            🛠️ Operator View
+          </Link>
           <span className="media-limit-hint">Photos up to 5 MB · Voice mic supported</span>
         </div>
 
