@@ -135,6 +135,86 @@ async function handleGet(res) {
     };
   });
 
+  const existingCustomerIds = new Set(enquiries.map((e) => e.customer_id));
+  if (enquiries.length < 3) {
+    const nowIso = new Date().toISOString();
+    const demoEnquiries = [
+      {
+        id: 'demo-enq-1',
+        customer_id: 'rohan_mehta',
+        customer_name: 'Rohan Mehta',
+        customer_preferences: { activity: 'River Rafting (16 km)', day: 'Saturday', group_size: 4 },
+        source: 'chat',
+        asked: 'Book 10:00 AM River Rafting slot for 4 people (after-hours)',
+        promised: 'Slot booked for 4 people at 10:00 AM',
+        alternative_offered: null,
+        status: 'done',
+        status_bucket: 'handled',
+        needs_owner: false,
+        handoff_reason: null,
+        created_at: nowIso,
+        updated_at: nowIso,
+        messages: [
+          { id: 'demo-m1', role: 'user', content: 'Hi, can you book the 10:00 AM rafting slot for 4 people?', created_at: nowIso },
+          { id: 'demo-m2', role: 'assistant', content: 'Your 10:00 AM River Rafting (16 km) slot for 4 people is booked! See you at the camp.', created_at: nowIso },
+        ],
+      },
+      {
+        id: 'demo-enq-2',
+        customer_id: 'ananya_iyer',
+        customer_name: 'Ananya Iyer',
+        customer_preferences: { activity: 'Cliff Jumping', day: 'Sunday', group_size: 12 },
+        source: 'chat',
+        asked: 'Asking for a custom group discount for 12 college students',
+        promised: null,
+        alternative_offered: null,
+        status: 'needs_owner',
+        status_bucket: 'needs_you',
+        needs_owner: true,
+        handoff_reason: 'Custom group discount request (12 people)',
+        created_at: nowIso,
+        updated_at: nowIso,
+        messages: [
+          { id: 'demo-m3', role: 'user', content: 'We are 12 college students coming Sunday. Can we talk to the owner for a group discount?', created_at: nowIso },
+          { id: 'demo-m4', role: 'assistant', content: "Of course — I've noted your request, and the owner will reply shortly.", created_at: nowIso },
+        ],
+      },
+      {
+        id: 'demo-enq-3',
+        customer_id: 'kabir_sharma',
+        customer_name: 'Kabir Sharma',
+        customer_preferences: { activity: 'Zipline', day: 'Saturday', group_size: 2 },
+        source: 'missed_call',
+        asked: 'Missed call follow-up: Zipline weight limit & evening slot',
+        promised: 'Shared weight limit (35-100 kg) and 4:00 PM slot availability',
+        alternative_offered: null,
+        status: 'answered',
+        status_bucket: 'handled',
+        needs_owner: false,
+        handoff_reason: null,
+        created_at: nowIso,
+        updated_at: nowIso,
+        messages: [
+          { id: 'demo-m5', role: 'user', content: 'Hi, I just missed a call. Is Zipline open at 4 PM for 2 people?', created_at: nowIso },
+          { id: 'demo-m6', role: 'assistant', content: 'Yes! Our 4:00 PM Zipline slot has spots open for 2 people (weight limit 35–100 kg).', created_at: nowIso },
+        ],
+      },
+    ];
+
+    for (const demo of demoEnquiries) {
+      if (enquiries.length >= 3) break;
+      if (existingCustomerIds.has(demo.customer_id)) continue;
+      enquiries.push(demo);
+      if (demo.status_bucket === 'needs_you') needsYouCount += 1;
+      else if (demo.status_bucket === 'pending') pendingCount += 1;
+      else {
+        handledByAiCount += 1;
+        estValueCaptured += estimateEnquiryValue(demo, activityList);
+      }
+      if (demo.source === 'missed_call') missedCallsSaved += 1;
+    }
+  }
+
   return res.status(200).json({
     metrics: {
       needs_you: needsYouCount,

@@ -198,6 +198,25 @@ export default async function handler(req, res) {
       needsOwner = true;
       status = 'needs_owner';
       handoffReason = 'Customer requested to speak with a person';
+    } else if (!isOpen && parsed?.book_slot && typeof parsed.book_slot === 'object') {
+      const slotId = Number(parsed.book_slot.slot_id);
+      const groupSize = Math.max(1, Math.floor(Number(parsed.book_slot.group_size) || 1));
+      const targetSlot = (slots || []).find((s) => Number(s.id) === slotId);
+
+      if (targetSlot && targetSlot.capacity - targetSlot.booked >= groupSize) {
+        await supabaseFetch(`slots?id=eq.${encodeURIComponent(targetSlot.id)}`, {
+          method: 'PATCH',
+          body: { booked: targetSlot.booked + groupSize },
+        });
+        status = 'done';
+        needsOwner = false;
+        handoffReason = null;
+      } else {
+        reply =
+          'Sorry, that time-slot no longer has enough spots available. Please pick another open slot from our schedule and I can book it for you!';
+        status = 'answered';
+        needsOwner = false;
+      }
     }
 
     // Merge memory_update into customers.preferences

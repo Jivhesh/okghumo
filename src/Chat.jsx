@@ -484,14 +484,6 @@ export default function Chat() {
 
       <div className="chat-dock">
         <div className="quick-action-bar">
-          <button
-            type="button"
-            className="quick-action-btn"
-            onClick={() => sendMessage("I want to talk to a person")}
-            disabled={sending}
-          >
-            Talk to a person
-          </button>
           <span className="media-limit-hint">Photos up to 5 MB · Voice mic supported</span>
         </div>
 
