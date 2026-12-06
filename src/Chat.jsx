@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link } from "react-router";
 import { ThemeSettingsPanel, ThemeToggle, useTheme } from "./ThemeSettings";
 
 const INITIAL_OPENER = "Welcome to RiverRush! Which adventure are you interested in?";
@@ -350,9 +349,6 @@ export default function Chat() {
           <span className="concept">concept</span>
         </div>
         <div className="header-actions">
-          <Link to="/temp-dashboard" className="header-link">
-            Temp Dashboard
-          </Link>
           <ThemeToggle />
         </div>
       </header>

@@ -223,12 +223,6 @@ export function ThemeSettingsPanel() {
             >
               Dashboard
             </Link>
-            <Link
-              to="/temp-dashboard"
-              className={`nav-pill${pathname === "/temp-dashboard" ? " is-active" : ""}`}
-            >
-              Temp
-            </Link>
           </nav>
         </div>
       </div>
