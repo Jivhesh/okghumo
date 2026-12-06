@@ -98,7 +98,7 @@ async function callGeminiWithRetry({ systemPrompt, history, message }) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(6000),
+      signal: AbortSignal.timeout(8500),
     });
 
     if (res.status === 429 && attempt === 0) {
@@ -188,13 +188,29 @@ export default async function handler(req, res) {
     const parsed = safeParseModelJson(rawModelText);
 
     const lowerMsg = message.toLowerCase();
+    const isHinglish = language && language.toLowerCase() === 'hinglish';
     const activityNames = (activities || []).map((a) => `${a.name} (₹${a.price_inr})`).join(', ');
-    let fallbackReply = activityNames
-      ? `Hey there! Welcome to ${operator.name} in ${operator.location}. We offer ${activityNames}. Which adventure or time-slot would you like to check?`
-      : `Hey there! Welcome to ${operator.name} in ${operator.location}. How can I help you plan your adventure today?`;
+    const openSlots = (slots || []).filter((s) => s.capacity - s.booked > 0).slice(0, 4);
+    const slotSummary = openSlots
+      .map((s) => `${s.slot_date} at ${String(s.start_time).slice(0, 5)} (${s.capacity - s.booked} left)`)
+      .join(', ');
 
-    if (/\b(mom|mother|dad|parent|parents|anxious|worried)\b/.test(lowerMsg)) {
-      fallbackReply = `Send your parents our live Mom Mode tracker (/mom-mode) — it updates as you check in, get gear-checked, and finish safely! (Bonus: Maa's blessings > safety harness 🫶)`;
+    let fallbackReply = isHinglish
+      ? `Arre namaste! ${operator.name} (${operator.location}) mein aapka swagat hai 🌊. Hamare paas ${activityNames} hai. Kaunsa adventure ya time-slot dekhna hai?`
+      : `Hey there! Welcome to ${operator.name} in ${operator.location}. We offer ${activityNames}. Which adventure or time-slot would you like to check?`;
+
+    if (/\b(sad|upset|bored|depressed|happy|cheer)\b/.test(lowerMsg)) {
+      fallbackReply = isHinglish
+        ? `Arre yaar, tension mat lo! *GIF: 🕺* Ekdum mast Rafting ya Bungee try karo — saara stress paani mein beh jayega 😂. Bolo, kaunsa slot book karein?`
+        : `Aww, don't be sad! *GIF: 🕺* Nothing fixes a bad mood faster than screaming on a zipline or splashing in the rapids 😂. Want me to check our next open slot for you?`;
+    } else if (/\b(schedule|tomorrow|kal|slot|time|available|2pm|2 pm|book|ticket)\b/.test(lowerMsg)) {
+      fallbackReply = isHinglish
+        ? `Bilkul bidu! Hamare next open slots hain: ${slotSummary || 'abhi slots update ho rahe hain'}. Kaunsa activity aur kitne log ke liye book karna hai?`
+        : `Here are our next open slots: ${slotSummary || 'updating shortly'}. Which activity and group size would you like to book?`;
+    } else if (/\b(mom|mother|dad|parent|parents|anxious|worried)\b/.test(lowerMsg)) {
+      fallbackReply = isHinglish
+        ? `Parents ko tension ho rahi hai? Unhe hamara live Mom Mode tracker (/mom-mode) bhej do — har checkpoint pe live update milega! (Maa's blessings > safety harness 🫶)`
+        : `Send your parents our live Mom Mode tracker (/mom-mode) — it updates as you check in, get gear-checked, and finish safely! (Bonus: Maa's blessings > safety harness 🫶)`;
     } else if (/\b(meme|joke|funny|laugh)\b/.test(lowerMsg)) {
       fallbackReply = `When the rafting guide says "Paddle forward!" and you accidentally paddle into another dimension 🌊😂 — Want to check our open slots or open Mom Mode (/mom-mode)?`;
     }

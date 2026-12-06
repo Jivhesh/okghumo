@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router";
-import { ThemeToggle } from "./ThemeSettings";
+import { ThemeToggle, useTheme } from "./ThemeSettings";
 import "./theme.css";
 
 function formatTime(timeStr) {
@@ -251,8 +251,9 @@ export default function Dashboard() {
       ? pendingList
       : handledList;
 
+  const { theme, corners } = useTheme();
   return (
-    <div className="erp-shell">
+    <div className={`erp-shell page theme-${theme} corners-${corners}`} style={{ backgroundAttachment: "fixed" }}>
       <aside className="erp-sidebar" aria-label="Primary navigation">
         <div>
           <div style={{ fontSize: "20px", fontWeight: 700, color: "var(--brand-accent)" }}>
