@@ -403,7 +403,8 @@ export default function Chat() {
           gap: "0.5rem",
           padding: "0.625rem 1rem",
           borderBottom: "1px solid var(--line)",
-          background: "#f8fafc",
+          background: "var(--surface, #f8fafc)",
+          color: "var(--ink, inherit)",
           fontSize: "0.875rem",
         }}
       >
