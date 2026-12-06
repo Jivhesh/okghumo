@@ -484,7 +484,62 @@ export default function Chat() {
                 aria-label="Recorded voice message"
               />
             )}
-            {msg.content && <div>{msg.content}</div>}
+function renderRichMessage(text) {
+  const parts = String(text || "").split(/(\[STICKER:[^\]]+\]|\*GIF:[^*]+\*)/gi);
+  return parts.map((part, idx) => {
+    if (/^\[STICKER:/i.test(part)) {
+      const label = part.replace(/^\[STICKER:\s*/i, "").replace(/\]$/, "");
+      return (
+        <span
+          key={idx}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "4px",
+            margin: "2px 4px",
+            padding: "3px 10px",
+            borderRadius: "999px",
+            background: "linear-gradient(135deg, #f59e0b, #ef4444)",
+            color: "#ffffff",
+            fontWeight: 700,
+            fontSize: "0.8rem",
+            boxShadow: "0 2px 6px rgba(0,0,0,0.25)",
+          }}
+        >
+          🏷️ {label}
+        </span>
+      );
+    }
+    if (/^\*GIF:/i.test(part)) {
+      const label = part.replace(/^\*GIF:\s*/i, "").replace(/\*$/, "");
+      return (
+        <span
+          key={idx}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "5px",
+            margin: "2px 4px",
+            padding: "4px 10px",
+            borderRadius: "10px",
+            background: "rgba(99, 102, 241, 0.22)",
+            border: "1px solid rgba(129, 140, 248, 0.6)",
+            fontWeight: 700,
+            fontSize: "0.85rem",
+          }}
+        >
+          <span style={{ fontSize: "0.7rem", padding: "1px 5px", borderRadius: "4px", background: "#6366f1", color: "#fff" }}>
+            GIF
+          </span>
+          <span>{label}</span>
+        </span>
+      );
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
+}
+
+            {msg.content && <div>{renderRichMessage(msg.content)}</div>}
             {msg.needs_owner && (
               <div className="bubble-handoff">
                 Handed off to owner
