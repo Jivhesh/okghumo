@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Link } from "react-router";
 
 const INITIAL_OPENER = "Welcome to RiverRush! Which adventure are you interested in?";
 const MISSED_CALL_OPENER = "Sorry we missed your call, how can I help?";
@@ -80,6 +81,9 @@ export default function Chat() {
       <header>
         <h1>RiverRush Adventures</h1>
         <span className="concept">concept</span>
+        <Link to="/temp-dashboard" style={{ marginLeft: "auto", fontSize: "0.9rem" }}>
+          Temp Dashboard
+        </Link>
       </header>
 
       <details>

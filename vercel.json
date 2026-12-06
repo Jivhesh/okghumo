@@ -2,6 +2,7 @@
   "framework": "vite",
   "rewrites": [
     { "source": "/chat", "destination": "/index.html" },
-    { "source": "/dashboard", "destination": "/index.html" }
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/temp-dashboard", "destination": "/index.html" }
   ]
 }
