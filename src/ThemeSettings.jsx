@@ -4,27 +4,27 @@ import { Link, useLocation } from "react-router";
 export const THEMES = [
   {
     id: "trek",
-    name: "Misty Pine Trek",
-    hint: "Mountain trail backdrop & soft sage",
-    swatches: ["#cfe2da", "#247761", "#fcfefd"],
+    name: "Misty Forest Trek",
+    hint: "Real dark forest trail & hikers",
+    swatches: ["#0b1311", "#247761", "#fcfefd"],
   },
   {
     id: "rafting",
     name: "Whitewater Rapids",
-    hint: "River rafting backdrop & crisp emerald",
-    swatches: ["#99d0c6", "#0f6e5c", "#ffffff"],
+    hint: "Real canyon river rafting photo",
+    swatches: ["#091413", "#0f6e5c", "#ffffff"],
   },
   {
     id: "sunset",
-    name: "Canyon Sunset",
-    hint: "Golden ridge hiker & warm terracotta",
-    swatches: ["#f4b892", "#c24d2d", "#fffdfb"],
+    name: "Alpine Dusk Ridge",
+    hint: "Real summit hiker at dusk",
+    swatches: ["#140c0a", "#c24d2d", "#fffdfb"],
   },
   {
     id: "night",
-    name: "Himalayan Night Camp",
-    hint: "Twilight tent backdrop & mint glow",
-    swatches: ["#0d1924", "#32c896", "#141e24"],
+    name: "Himalayan Night Sky",
+    hint: "Real Karakoram stars & peaks",
+    swatches: ["#070b12", "#32c896", "#131c23"],
   },
 ];
 
