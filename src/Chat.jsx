@@ -344,6 +344,19 @@ export default function Chat() {
 
   return (
     <main className={`page chat theme-${theme} corners-${corners}`}>
+      <Link
+        to="/dashboard"
+        className="quick-action-btn"
+        style={{
+          position: "fixed",
+          top: "14px",
+          right: "14px",
+          zIndex: 50,
+          textDecoration: "none",
+        }}
+      >
+        🛠️ Operator View
+      </Link>
       <header>
         <div className="header-title">
           <h1>RiverRush Adventures</h1>
@@ -492,9 +505,6 @@ export default function Chat() {
         <div className="quick-action-bar">
           <Link to="/mom-mode" className="quick-action-btn" style={{ textDecoration: "none" }}>
             💛 Mom Mode
-          </Link>
-          <Link to="/dashboard" className="quick-action-btn" style={{ textDecoration: "none" }}>
-            🛠️ Operator View
           </Link>
           <span className="media-limit-hint">Photos up to 5 MB · Voice mic supported</span>
         </div>
