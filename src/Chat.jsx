@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
+import { ThemeSettingsPanel, ThemeToggle, useTheme } from "./ThemeSettings";
 
 const INITIAL_OPENER = "Welcome to RiverRush! Which adventure are you interested in?";
 const MISSED_CALL_OPENER = "Sorry we missed your call, how can I help?";
 
 export default function Chat() {
+  const { theme, corners } = useTheme();
   const [customerId, setCustomerId] = useState("aarav");
   const [source, setSource] = useState("chat");
   const [demoHours, setDemoHours] = useState(null);
@@ -77,18 +79,24 @@ export default function Chat() {
   }
 
   return (
-    <main className="page chat">
+    <main className={`page chat theme-${theme} corners-${corners}`}>
       <header>
-        <h1>RiverRush Adventures</h1>
-        <span className="concept">concept</span>
-        <Link to="/temp-dashboard" style={{ marginLeft: "auto", fontSize: "0.9rem" }}>
-          Temp Dashboard
-        </Link>
+        <div className="header-title">
+          <h1>RiverRush Adventures</h1>
+          <span className="concept">concept</span>
+        </div>
+        <div className="header-actions">
+          <Link to="/temp-dashboard" className="header-link">
+            Temp Dashboard
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
+      <ThemeSettingsPanel />
 
       <details>
         <summary>Demo tools</summary>
-        <div className="demo-tools" style={{ display: "flex", flexWrap: "wrap", gap: "8px", padding: "8px 0" }}>
+        <div className="demo-tools">
           <label>
             Customer:{" "}
             <select
@@ -106,7 +114,7 @@ export default function Chat() {
             Simulate missed call
           </button>
 
-          <span>
+          <span className="demo-hours-group">
             Hours:{" "}
             {[
               { label: "In", value: "in" },
@@ -119,7 +127,6 @@ export default function Chat() {
                 onClick={() => setDemoHours(opt.value)}
                 disabled={sending}
                 aria-pressed={demoHours === opt.value}
-                style={{ fontWeight: demoHours === opt.value ? "bold" : "normal", marginRight: "4px" }}
               >
                 {opt.label}
               </button>
@@ -133,23 +140,17 @@ export default function Chat() {
           <li
             key={idx}
             className={`bubble ${msg.role === "user" ? "user" : "assistant"}`}
-            style={{
-              alignSelf: msg.role === "user" ? "flex-end" : "flex-start",
-              background: msg.role === "user" ? "#dcf8c6" : "#ffffff",
-              marginLeft: msg.role === "user" ? "auto" : "0",
-              maxWidth: "82%",
-            }}
           >
             <div>{msg.content}</div>
             {msg.needs_owner && (
-              <div style={{ fontSize: "0.75rem", opacity: 0.75, marginTop: "4px" }}>
+              <div className="bubble-handoff">
                 Handed off to owner
               </div>
             )}
           </li>
         ))}
         {sending && (
-          <li className="bubble assistant" style={{ opacity: 0.7 }}>
+          <li className="bubble assistant is-typing">
             Typing…
           </li>
         )}
@@ -157,14 +158,15 @@ export default function Chat() {
       </ul>
 
       {error && (
-        <p role="alert" style={{ color: "#b91c1c", fontSize: "0.875rem", margin: "4px 12px" }}>
+        <p role="alert" className="error-banner">
           {error}
         </p>
       )}
 
-      <div style={{ padding: "0 12px 6px" }}>
+      <div className="quick-action-bar">
         <button
           type="button"
+          className="quick-action-btn"
           onClick={() => sendMessage("I want to talk to a person")}
           disabled={sending}
         >
