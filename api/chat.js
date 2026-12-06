@@ -129,6 +129,7 @@ export default async function handler(req, res) {
     history = [],
     source = 'chat',
     demoHours = null,
+    language = 'English',
   } = req.body || {};
 
   if (!message || typeof message !== 'string') {
@@ -165,13 +166,17 @@ export default async function handler(req, res) {
     }
 
     const isOpen = isOfficeOpen(operator, demoHours);
-    const systemPrompt = buildSystemPrompt({
+    const basePrompt = buildSystemPrompt({
       operator,
       activities: activities || [],
       slots: slots || [],
       preferences: customer.preferences || {},
       isOpen,
     });
+    const systemPrompt =
+      language && language !== 'English'
+        ? `${basePrompt}\n\nIMPORTANT: Respond to the customer in ${language}.`
+        : basePrompt;
 
     const rawModelText = await callGeminiWithRetry({ systemPrompt, history, message });
     const parsed = safeParseModelJson(rawModelText);

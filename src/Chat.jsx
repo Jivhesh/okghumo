@@ -18,6 +18,16 @@ function formatDuration(seconds) {
   return `${mins}:${String(secs).padStart(2, "0")}`;
 }
 
+const LANGUAGES = [
+  { label: "English", speechLang: "en-IN", opener: INITIAL_OPENER },
+  { label: "Hinglish", speechLang: "en-IN", opener: "RiverRush mein aapka swagat hai! Aap kis adventure mein interested hain?" },
+  { label: "Hindi", speechLang: "hi-IN", opener: "RiverRush में आपका स्वागत है! आप किस एडवेंचर में रुचि रखते हैं?" },
+  { label: "Marathi", speechLang: "mr-IN", opener: "RiverRush मध्ये आपले स्वागत आहे! तुम्हाला कोणत्या अ‍ॅडव्हेंचरमध्ये रस आहे?" },
+  { label: "Gujarati", speechLang: "gu-IN", opener: "RiverRush માં તમારું સ્વાગत છે! તમને કયા એડવેન્ચરમાં રસ છે?" },
+  { label: "Tamil", speechLang: "ta-IN", opener: "RiverRush-க்கு வரவேற்கிறோம்! எந்த சாகசத்தில் உங்களுக்கு ஆர்வம் உள்ளது?" },
+  { label: "Kannada", speechLang: "kn-IN", opener: "RiverRush ಗೆ ಸುಸ್ವಾಗತ! ನಿಮಗೆ ಯಾವ ಸಾಹಸದಲ್ಲಿ ಆಸಕ್ತಿ ಇದೆ?" },
+];
+
 export default function Chat() {
   const { theme, corners } = useTheme();
   const [customerId, setCustomerId] = useState("aarav");
@@ -32,6 +42,8 @@ export default function Chat() {
   const [recordingMode, setRecordingMode] = useState(null); // null | "speech" | "audio"
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [sending, setSending] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [language, setLanguage] = useState("English");
   const [error, setError] = useState("");
 
   const endRef = useRef(null);
@@ -293,6 +305,7 @@ export default function Chat() {
           history,
           source,
           demoHours,
+          language,
         }),
       });
 
@@ -385,6 +398,47 @@ export default function Chat() {
           </span>
         </div>
       </details>
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "0.5rem",
+          padding: "0.625rem 1rem",
+          borderBottom: "1px solid var(--line)",
+          background: "#f8fafc",
+          fontSize: "0.875rem",
+        }}
+      >
+        <label htmlFor="chat-language" style={{ fontWeight: 600 }}>
+          Language:
+        </label>
+        <select
+          id="chat-language"
+          value={language}
+          onChange={(e) => {
+            const nextLang = e.target.value;
+            setLanguage(nextLang);
+            const langConfig = LANGUAGES.find((l) => l.label === nextLang);
+            if (messages.length === 1 && messages[0].role === "assistant" && langConfig) {
+              setMessages([{ role: "assistant", content: langConfig.opener, needs_owner: false }]);
+            }
+          }}
+          style={{
+            padding: "0.25rem 0.5rem",
+            borderRadius: "0.375rem",
+            border: "1px solid var(--line)",
+            background: "#ffffff",
+            font: "inherit",
+          }}
+        >
+          {LANGUAGES.map((l) => (
+            <option key={l.label} value={l.label}>
+              {l.label}
+            </option>
+          ))}
+        </select>
+      </div>
 
       <ul className="messages" aria-label="Chat messages">
         {messages.map((msg, idx) => (

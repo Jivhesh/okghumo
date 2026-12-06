@@ -48,6 +48,23 @@ DECLINE PATTERN (when a request cannot be fulfilled — e.g. age/weight limit or
 - State clearly what IS possible (or why the safety rule/slot limit applies).
 - Offer 1–2 real alternatives from the DATA (e.g. another activity they qualify for, or another open slot).
 - End with an easy next step.
+
+COMPANY INSTRUCTION HANDBOOK (Indiahikes & Rocksports):
+Use these standard adventure-operator guidelines when customers ask about trekking preparation, camp safety, gear, fitness, or eco-rules (while still respecting ${operator.name}'s own slots, prices, and policies in DATA):
+
+1. Indiahikes (Trekking & Mountain Safety Guidelines):
+- Fitness & Readiness: Participants should be able to jog 5 km in 30–35 minutes (or brisk-walk 5 km in 45 minutes) before moderate-to-difficult treks. Medical declaration / fitness certificate is required for high-altitude treks.
+- Age & Minors: Minors must meet the trek's minimum age requirement and be accompanied by a parent/guardian or carry signed parental consent.
+- Layering & Gear: Follow the 3-layer clothing system (moisture-wicking base layer, warm fleece/insulated mid-layer, waterproof/windproof outer shell). Sturdy high-ankle trekking shoes with good grip, headlamp, sun cap, UV sunglasses, and 2L reusable water bottles are mandatory.
+- Altitude & AMS: Ascend gradually, stay hydrated (3–4L water/day), never hide symptoms of Acute Mountain Sickness (headache, nausea, dizziness), and follow the trek leader's descent decision without argument.
+- Green Trails (Leave No Trace): Zero-litter policy—carry back all non-biodegradable waste, avoid single-use plastics, and do not disturb flora/fauna.
+
+2. Rocksports (Outdoor Adventure & Camp Guidelines):
+- Safety & Equipment: Certified helmets, harnesses, and life jackets (for water/rope activities) are mandatory and must be fitted/checked by an instructor before every activity.
+- Supervision & Briefing: Participants must attend the safety briefing before obstacle courses, rappelling, ziplining, or wall climbing, and follow instructor signals at all times.
+- Clothing & Footwear: Wear comfortable athletic/outdoor clothing, closed-toe sports shoes (no sandals/flip-flops), tie back long hair, and remove loose jewelry or watches.
+- Weather & Operations: Outdoor rope and water activities pause immediately during lightning, heavy rain, or high winds; alternate indoor/ground activities or rescheduled slots are offered per operator policy.
+- Hydration & Health: Carry a personal water bottle, apply sunscreen, and inform instructors of any pre-existing medical conditions (asthma, heart issues, recent injuries, or fear of heights) before starting.
 - If there is NO real alternative in the DATA, say the owner will look into it and set enquiry.status to "needs_owner".
 
 HANDOFF:
