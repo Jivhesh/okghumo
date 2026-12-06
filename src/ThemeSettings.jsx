@@ -3,34 +3,28 @@ import { Link, useLocation } from "react-router";
 
 export const THEMES = [
   {
-    id: "soft",
-    name: "Soft Sage",
-    hint: "Gentle pastel greens & low-glare cards",
-    swatches: ["#edf2ef", "#247b64", "#fcfefd"],
+    id: "trek",
+    name: "Misty Pine Trek",
+    hint: "Mountain trail backdrop & soft sage",
+    swatches: ["#cfe2da", "#247761", "#fcfefd"],
   },
   {
-    id: "river",
-    name: "River Rush",
-    hint: "Crisp Rishikesh emerald contrast",
-    swatches: ["#f2f5f4", "#156351", "#ffffff"],
+    id: "rafting",
+    name: "Whitewater Rapids",
+    hint: "River rafting backdrop & crisp emerald",
+    swatches: ["#99d0c6", "#0f6e5c", "#ffffff"],
   },
   {
     id: "sunset",
     name: "Canyon Sunset",
-    hint: "Warm sandstone & terracotta glow",
-    swatches: ["#f9f2ec", "#c85232", "#fffdfb"],
+    hint: "Golden ridge hiker & warm terracotta",
+    swatches: ["#f4b892", "#c24d2d", "#fffdfb"],
   },
   {
-    id: "ocean",
-    name: "Alpine Rapids",
-    hint: "Cool glacial cyan & slate blue",
-    swatches: ["#ebf2f8", "#18689c", "#fcfdff"],
-  },
-  {
-    id: "midnight",
-    name: "Night Desk",
-    hint: "Dark slate for Saturday evening shifts",
-    swatches: ["#0e1417", "#2ec492", "#161f24"],
+    id: "night",
+    name: "Himalayan Night Camp",
+    hint: "Twilight tent backdrop & mint glow",
+    swatches: ["#0d1924", "#32c896", "#141e24"],
   },
 ];
 
@@ -43,12 +37,20 @@ export const CORNER_STYLES = [
 const THEME_STORAGE_KEY = "okghumo.theme";
 const CORNERS_STORAGE_KEY = "okghumo.corners";
 
+const LEGACY_THEME_MAP = {
+  soft: "trek",
+  river: "rafting",
+  ocean: "rafting",
+  midnight: "night",
+};
+
 const VALID_THEMES = new Set(THEMES.map((t) => t.id));
 const VALID_CORNERS = new Set(CORNER_STYLES.map((c) => c.id));
 
-function readStoredValue(key, validSet, fallback) {
+function readStoredValue(key, validSet, fallback, legacyMap = null) {
   try {
-    const value = window.localStorage.getItem(key);
+    const raw = window.localStorage.getItem(key);
+    const value = legacyMap && raw ? (legacyMap[raw] || raw) : raw;
     return value && validSet.has(value) ? value : fallback;
   } catch {
     return fallback;
@@ -65,13 +67,14 @@ function writeStoredValue(key, value) {
 
 export function applyThemeClasses(theme, corners) {
   const root = document.documentElement;
-  for (const t of THEMES) {
-    root.classList.remove(`theme-${t.id}`);
+  for (const t of [...THEMES.map((x) => x.id), "soft", "river", "ocean", "midnight"]) {
+    root.classList.remove(`theme-${t}`);
   }
   for (const c of CORNER_STYLES) {
     root.classList.remove(`corners-${c.id}`);
   }
   root.classList.add(`theme-${theme}`, `corners-${corners}`);
+  if (theme === "trek") root.classList.add("theme-soft");
   root.setAttribute("data-theme", theme);
   root.setAttribute("data-corners", corners);
 }
@@ -80,7 +83,7 @@ const ThemeContext = createContext(null);
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState(() =>
-    readStoredValue(THEME_STORAGE_KEY, VALID_THEMES, "soft")
+    readStoredValue(THEME_STORAGE_KEY, VALID_THEMES, "trek", LEGACY_THEME_MAP)
   );
   const [corners, setCorners] = useState(() =>
     readStoredValue(CORNERS_STORAGE_KEY, VALID_CORNERS, "subtle")
