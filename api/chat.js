@@ -186,10 +186,17 @@ export default async function handler(req, res) {
     }
     const parsed = safeParseModelJson(rawModelText);
 
+    const lowerMsg = message.toLowerCase();
     const activityNames = (activities || []).map((a) => `${a.name} (₹${a.price_inr})`).join(', ');
-    const fallbackReply = activityNames
+    let fallbackReply = activityNames
       ? `Hey there! Welcome to ${operator.name} in ${operator.location}. We offer ${activityNames}. Which adventure or time-slot would you like to check?`
       : `Hey there! Welcome to ${operator.name} in ${operator.location}. How can I help you plan your adventure today?`;
+
+    if (/\b(mom|mother|dad|parent|parents|anxious|worried)\b/.test(lowerMsg)) {
+      fallbackReply = `Send your parents our live Mom Mode tracker (/mom-mode) — it updates as you check in, get gear-checked, and finish safely! (Bonus: Maa's blessings > safety harness 🫶)`;
+    } else if (/\b(meme|joke|funny|laugh)\b/.test(lowerMsg)) {
+      fallbackReply = `When the rafting guide says "Paddle forward!" and you accidentally paddle into another dimension 🌊😂 — Want to check our open slots or open Mom Mode (/mom-mode)?`;
+    }
 
     let reply = parsed?.reply || fallbackReply;
     let wantsHuman = Boolean(parsed?.wants_human);
