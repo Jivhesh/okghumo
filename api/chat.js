@@ -195,9 +195,19 @@ export default async function handler(req, res) {
       .map((s) => `${s.slot_date} at ${String(s.start_time).slice(0, 5)} (${s.capacity - s.booked} left)`)
       .join(', ');
 
-    let fallbackReply = isHinglish
-      ? `Arre namaste! ${operator.name} (${operator.location}) mein aapka swagat hai 🌊. Hamare paas ${activityNames} hai. Kaunsa adventure ya time-slot dekhna hai?`
-      : `Hey there! Welcome to ${operator.name} in ${operator.location}. We offer ${activityNames}. Which adventure or time-slot would you like to check?`;
+    const defaultReplies = isHinglish
+      ? [
+          `Arre namaste! ${operator.name} (${operator.location}) mein aapka swagat hai 🌊. Hamare paas ${activityNames} hai. Kaunsa adventure ya time-slot dekhna hai?`,
+          `Bolo dost! *GIF: 🚣‍♂️* Rafting, Camping, Bungee ya Trekking — kis adventure ka slot check karein? [STICKER: ⛰️ READY FOR THRILL]`,
+          `Haanji! Abhi open slots hain: ${slotSummary || 'checking live slots'}. Batao kitne log aa rahe ho?`,
+        ]
+      : [
+          `Hey there! Welcome to ${operator.name} in ${operator.location}. We offer ${activityNames}. Which adventure or time-slot would you like to check?`,
+          `Gotcha! *GIF: 🚣‍♂️* Tell me which adventure (Rafting, Camping, Bungee, or Trekking) and day you're eyeing, and I'll check live spots! [STICKER: ⛰️ ADVENTURE TIME]`,
+          `Our next open slots are: ${slotSummary || 'updating live'}. Want me to lock one in for you?`,
+        ];
+
+    let fallbackReply = defaultReplies[(Array.isArray(history) ? history.length : 0) % defaultReplies.length];
 
     if (/\b(sad|upset|bored|depressed|happy|cheer)\b/.test(lowerMsg)) {
       fallbackReply = isHinglish
@@ -209,10 +219,10 @@ export default async function handler(req, res) {
         : `Here are our next open slots: ${slotSummary || 'updating shortly'}. Which activity and group size would you like to book?`;
     } else if (/\b(mom|mother|dad|parent|parents|anxious|worried)\b/.test(lowerMsg)) {
       fallbackReply = isHinglish
-        ? `Parents ko tension ho rahi hai? Unhe hamara live Mom Mode tracker (/mom-mode) bhej do — har checkpoint pe live update milega! (Maa's blessings > safety harness 🫶)`
-        : `Send your parents our live Mom Mode tracker (/mom-mode) — it updates as you check in, get gear-checked, and finish safely! (Bonus: Maa's blessings > safety harness 🫶)`;
-    } else if (/\b(meme|joke|funny|laugh)\b/.test(lowerMsg)) {
-      fallbackReply = `When the rafting guide says "Paddle forward!" and you accidentally paddle into another dimension 🌊😂 — Want to check our open slots or open Mom Mode (/mom-mode)?`;
+        ? `Parents ko tension ho rahi hai? Unhe hamara live Mom Mode tracker (/mom-mode) bhej do — har checkpoint pe live update milega! [STICKER: 🫶 MAA'S BLESSINGS]`
+        : `Send your parents our live Mom Mode tracker (/mom-mode) — it updates as you check in, get gear-checked, and finish safely! [STICKER: 🫶 MAA'S BLESSINGS]`;
+    } else if (/\b(gif|sticker|meme|joke|funny|laugh)\b/.test(lowerMsg)) {
+      fallbackReply = `*GIF: 🌊 Rafting Guide: "Paddle forward!"* Me: *accidentally paddles into another dimension* 😂 [STICKER: 🫡 SAFE & SOUND] — Want to check our open slots or open Mom Mode (/mom-mode)?`;
     }
 
     let reply = parsed?.reply || fallbackReply;
