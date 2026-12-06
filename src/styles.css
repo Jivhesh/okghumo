@@ -3,14 +3,18 @@
   line-height: 1.5;
   color-scheme: light;
 
-  /* Core palette defaults (Misty Pine Trek / Soft Sage fallback) */
-  --bg-canvas: #e8efeb;
-  --bg-canvas-accent:
-    radial-gradient(circle at 12% 8%, rgba(36, 106, 90, 0.1), transparent 45%),
-    radial-gradient(circle at 88% 92%, rgba(74, 138, 120, 0.08), transparent 40%);
+  /* Core palette defaults (Misty Forest Trek fallback) */
+  --bg-canvas: #0b1311;
+  --screen-bg-photo: url("/themes/trek.jpg");
+  --screen-bg-overlay: linear-gradient(
+    180deg,
+    rgba(6, 12, 11, 0.44) 0%,
+    rgba(7, 14, 12, 0.52) 50%,
+    rgba(5, 10, 9, 0.72) 100%
+  );
   --surface: #fcfefd;
   --surface-soft: #f4f8f6;
-  --surface-muted: #e6efea;
+  --surface-muted: #101c19;
   --surface-hover: #ebf3ef;
   --text: #1b2c27;
   --text-muted: #526660;
@@ -19,31 +23,31 @@
   --accent-soft: rgba(30, 110, 92, 0.12);
   --accent-contrast: #ffffff;
 
-  /* Adventure chat backdrop & glass bubble tokens */
+  /* Real photo chat backdrop & glass bubble tokens */
   --chat-bg-overlay: linear-gradient(
     180deg,
-    rgba(241, 247, 244, 0.68) 0%,
-    rgba(235, 243, 239, 0.56) 52%,
-    rgba(230, 240, 235, 0.74) 100%
+    rgba(8, 16, 14, 0.48) 0%,
+    rgba(9, 17, 15, 0.36) 50%,
+    rgba(7, 13, 12, 0.62) 100%
   );
-  --chat-bg-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23cfe2da'/%3E%3Cstop offset='55%25' stop-color='%23e5efe9'/%3E%3Cstop offset='100%25' stop-color='%23f4f8f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23sky)'/%3E%3Ccircle cx='930' cy='165' r='54' fill='%23fff8e7' opacity='0.75'/%3E%3Cpath d='M0 430 L180 280 L360 390 L570 220 L790 365 L1020 245 L1200 350 L1200 800 L0 800 Z' fill='%23a9c5ba' opacity='0.55'/%3E%3Cpath d='M0 510 L210 385 L430 475 L680 340 L940 460 L1200 370 L1200 800 L0 800 Z' fill='%237aa394' opacity='0.52'/%3E%3Cpath d='M0 615 Q320 530 620 595 T1200 545 L1200 800 L0 800 Z' fill='%234b786a' opacity='0.52'/%3E%3Cpath d='M0 700 Q340 645 640 710 T1200 660 L1200 800 L0 800 Z' fill='%232f584c' opacity='0.48'/%3E%3Cg fill='%232c5247' opacity='0.5'%3E%3Cpolygon points='115,610 135,535 155,610'/%3E%3Cpolygon points='155,615 178,520 201,615'/%3E%3Cpolygon points='985,600 1005,525 1025,600'/%3E%3Cpolygon points='1030,610 1052,515 1074,610'/%3E%3C/g%3E%3Cg transform='translate(675 512)' fill='%231d3d34' opacity='0.72'%3E%3Ccircle cx='18' cy='12' r='8'/%3E%3Crect x='3' y='22' width='11' height='22' rx='4' transform='rotate(-8 8 30)'/%3E%3Cpath d='M13 22 L25 22 L28 48 L21 72 L15 72 L19 48 L12 46 L6 70 L0 68 L9 43 Z'/%3E%3Cline x1='29' y1='29' x2='36' y2='74' stroke='%231d3d34' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-  --bubble-assistant-bg: rgba(255, 255, 255, 0.92);
-  --bubble-user-bg: rgba(220, 243, 234, 0.94);
-  --bubble-user-border: #b3dacb;
+  --chat-bg-scene: var(--screen-bg-photo);
+  --bubble-assistant-bg: rgba(252, 254, 253, 0.94);
+  --bubble-user-bg: rgba(218, 243, 233, 0.95);
+  --bubble-user-border: #a5d2c1;
   --needs-you-bg: #fdf8eb;
   --needs-you-border: #e7d6ab;
   --danger: #b91c1c;
   --recording: #dc2626;
   --recording-soft: rgba(220, 38, 38, 0.12);
-  --header-bg: linear-gradient(135deg, #1e6e5c 0%, #2a8772 100%);
+  --header-bg: linear-gradient(135deg, #164e42 0%, #206b5b 100%);
   --header-text: #ffffff;
   --line: #d4e0da;
   --line-strong: #9fb7ac;
-  --focus-ring: rgba(30, 110, 92, 0.22);
-  --shadow-page: 0 20px 48px -18px rgba(21, 52, 43, 0.18), 0 4px 12px rgba(21, 52, 43, 0.05);
-  --shadow-card: 0 3px 12px rgba(21, 52, 43, 0.08);
-  --shadow-card-hover: 0 10px 24px -6px rgba(21, 52, 43, 0.16);
-  --shadow-button: 0 3px 10px rgba(30, 110, 92, 0.24);
+  --focus-ring: rgba(30, 110, 92, 0.24);
+  --shadow-page: 0 28px 64px -14px rgba(0, 0, 0, 0.65), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover: 0 12px 26px -6px rgba(0, 0, 0, 0.28);
+  --shadow-button: 0 3px 10px rgba(30, 110, 92, 0.28);
 
   /* Subtle rounded corner tokens */
   --radius-page: 1rem;
@@ -60,7 +64,7 @@
 }
 
 /* ==========================================================================
-   4 Professional Adventure Themes (with matching chat backdrop scenes)
+   4 Professional Adventure Themes (real dark photography backdrops)
    ========================================================================== */
 
 /* 1. Whitewater Emerald (.theme-rafting / .theme-river) — Rafting rapids */
@@ -69,13 +73,17 @@
 .theme-river,
 [data-theme="river"] {
   color-scheme: light;
-  --bg-canvas: #e6f0ed;
-  --bg-canvas-accent:
-    radial-gradient(circle at 15% 12%, rgba(15, 118, 110, 0.12), transparent 46%),
-    radial-gradient(circle at 86% 86%, rgba(14, 165, 233, 0.09), transparent 44%);
+  --bg-canvas: #091413;
+  --screen-bg-photo: url("/themes/rafting.jpg");
+  --screen-bg-overlay: linear-gradient(
+    180deg,
+    rgba(6, 16, 15, 0.5) 0%,
+    rgba(7, 19, 17, 0.56) 50%,
+    rgba(4, 12, 11, 0.74) 100%
+  );
   --surface: #ffffff;
   --surface-soft: #f4faf8;
-  --surface-muted: #dfece8;
+  --surface-muted: #0e1c1a;
   --surface-hover: #ebf5f2;
   --text: #142824;
   --text-muted: #4b655f;
@@ -85,41 +93,45 @@
   --accent-contrast: #ffffff;
   --chat-bg-overlay: linear-gradient(
     180deg,
-    rgba(232, 245, 242, 0.62) 0%,
-    rgba(220, 240, 236, 0.48) 50%,
-    rgba(227, 244, 240, 0.72) 100%
+    rgba(7, 18, 17, 0.54) 0%,
+    rgba(8, 22, 20, 0.44) 50%,
+    rgba(6, 15, 14, 0.68) 100%
   );
-  --chat-bg-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23c6e4df'/%3E%3Cstop offset='50%25' stop-color='%2399d0c6'/%3E%3Cstop offset='100%25' stop-color='%231d7b6f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23g)'/%3E%3Cpath d='M0 320 L240 185 L470 300 L760 155 L1030 275 L1200 205 L1200 500 L0 500 Z' fill='%235a9c90' opacity='0.48'/%3E%3Cpath d='M0 440 C260 400 420 475 680 435 C920 398 1060 450 1200 420 L1200 800 L0 800 Z' fill='%23176a5f' opacity='0.56'/%3E%3Cpath d='M0 545 Q180 510 340 555 T690 540 T1040 565 T1200 535' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' opacity='0.58'/%3E%3Cpath d='M90 640 Q280 605 460 645 T840 625 T1180 655' fill='none' stroke='%23ffffff' stroke-width='7' stroke-linecap='round' opacity='0.46'/%3E%3Cpath d='M230 715 Q440 685 650 725 T1030 705' fill='none' stroke='%23e0f7f3' stroke-width='6' stroke-linecap='round' opacity='0.42'/%3E%3Cg transform='translate(540 515) rotate(-6)'%3E%3Cellipse cx='90' cy='46' rx='82' ry='22' fill='%23d95d39' opacity='0.88'/%3E%3Cellipse cx='90' cy='42' rx='66' ry='13' fill='%23f48c5b' opacity='0.85'/%3E%3Ccircle cx='56' cy='22' r='8' fill='%2316302b' opacity='0.85'/%3E%3Cpath d='M48 30 L64 30 L66 44 L46 44 Z' fill='%2316302b' opacity='0.85'/%3E%3Ccircle cx='90' cy='18' r='8' fill='%2316302b' opacity='0.85'/%3E%3Cpath d='M81 26 L99 26 L101 42 L79 42 Z' fill='%2316302b' opacity='0.85'/%3E%3Ccircle cx='124' cy='22' r='8' fill='%2316302b' opacity='0.85'/%3E%3Cpath d='M116 30 L132 30 L134 44 L114 44 Z' fill='%2316302b' opacity='0.85'/%3E%3Cline x1='52' y1='34' x2='24' y2='66' stroke='%2316302b' stroke-width='4' stroke-linecap='round' opacity='0.8'/%3E%3Cline x1='92' y1='32' x2='114' y2='68' stroke='%2316302b' stroke-width='4' stroke-linecap='round' opacity='0.8'/%3E%3Cline x1='128' y1='34' x2='158' y2='64' stroke='%2316302b' stroke-width='4' stroke-linecap='round' opacity='0.8'/%3E%3C/g%3E%3C/svg%3E");
-  --bubble-assistant-bg: rgba(255, 255, 255, 0.93);
+  --chat-bg-scene: var(--screen-bg-photo);
+  --bubble-assistant-bg: rgba(255, 255, 255, 0.94);
   --bubble-user-bg: rgba(214, 245, 234, 0.95);
   --bubble-user-border: #9cd4c1;
   --needs-you-bg: #fffbeb;
   --needs-you-border: #e9d89c;
   --danger: #b91c1c;
-  --header-bg: linear-gradient(135deg, #0d5c4d 0%, #16806c 100%);
+  --header-bg: linear-gradient(135deg, #0b4c40 0%, #147361 100%);
   --header-text: #ffffff;
   --line: #cce0da;
   --line-strong: #87ada2;
   --focus-ring: rgba(15, 110, 92, 0.24);
-  --shadow-page: 0 22px 50px -16px rgba(13, 56, 48, 0.2);
-  --shadow-card: 0 3px 12px rgba(13, 56, 48, 0.08);
-  --shadow-card-hover: 0 10px 24px -6px rgba(13, 56, 48, 0.16);
-  --shadow-button: 0 3px 10px rgba(15, 110, 92, 0.24);
+  --shadow-page: 0 28px 64px -14px rgba(0, 0, 0, 0.68), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 12px 26px -6px rgba(0, 0, 0, 0.3);
+  --shadow-button: 0 3px 10px rgba(15, 110, 92, 0.26);
 }
 
-/* 2. Misty Pine Trek (.theme-trek / .theme-soft) — Mountain ridge trekking */
+/* 2. Misty Forest Trek (.theme-trek / .theme-soft) — Forest trail trekkers */
 .theme-trek,
 [data-theme="trek"],
 .theme-soft,
 [data-theme="soft"] {
   color-scheme: light;
-  --bg-canvas: #ebf1ed;
-  --bg-canvas-accent:
-    radial-gradient(circle at 14% 10%, rgba(45, 132, 108, 0.1), transparent 48%),
-    radial-gradient(circle at 86% 88%, rgba(114, 168, 146, 0.12), transparent 45%);
+  --bg-canvas: #0b1311;
+  --screen-bg-photo: url("/themes/trek.jpg");
+  --screen-bg-overlay: linear-gradient(
+    180deg,
+    rgba(6, 12, 11, 0.42) 0%,
+    rgba(7, 14, 12, 0.5) 50%,
+    rgba(5, 10, 9, 0.72) 100%
+  );
   --surface: #fcfefd;
   --surface-soft: #f4f8f6;
-  --surface-muted: #e6efea;
+  --surface-muted: #0f1b18;
   --surface-hover: #ecf4ef;
   --text: #1d2e29;
   --text-muted: #566b64;
@@ -129,39 +141,43 @@
   --accent-contrast: #ffffff;
   --chat-bg-overlay: linear-gradient(
     180deg,
-    rgba(242, 247, 244, 0.66) 0%,
-    rgba(235, 243, 239, 0.54) 52%,
-    rgba(232, 241, 236, 0.72) 100%
+    rgba(8, 16, 14, 0.46) 0%,
+    rgba(9, 17, 15, 0.34) 52%,
+    rgba(7, 13, 12, 0.62) 100%
   );
-  --chat-bg-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23cfe2da'/%3E%3Cstop offset='55%25' stop-color='%23e5efe9'/%3E%3Cstop offset='100%25' stop-color='%23f4f8f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23sky)'/%3E%3Ccircle cx='930' cy='165' r='54' fill='%23fff8e7' opacity='0.78'/%3E%3Cpath d='M0 430 L180 280 L360 390 L570 220 L790 365 L1020 245 L1200 350 L1200 800 L0 800 Z' fill='%23a9c5ba' opacity='0.55'/%3E%3Cpath d='M0 510 L210 385 L430 475 L680 340 L940 460 L1200 370 L1200 800 L0 800 Z' fill='%237aa394' opacity='0.52'/%3E%3Cpath d='M0 615 Q320 530 620 595 T1200 545 L1200 800 L0 800 Z' fill='%234b786a' opacity='0.52'/%3E%3Cpath d='M0 700 Q340 645 640 710 T1200 660 L1200 800 L0 800 Z' fill='%232f584c' opacity='0.48'/%3E%3Cg fill='%232c5247' opacity='0.5'%3E%3Cpolygon points='115,610 135,535 155,610'/%3E%3Cpolygon points='155,615 178,520 201,615'/%3E%3Cpolygon points='985,600 1005,525 1025,600'/%3E%3Cpolygon points='1030,610 1052,515 1074,610'/%3E%3C/g%3E%3Cg transform='translate(675 512)' fill='%231d3d34' opacity='0.72'%3E%3Ccircle cx='18' cy='12' r='8'/%3E%3Crect x='3' y='22' width='11' height='22' rx='4' transform='rotate(-8 8 30)'/%3E%3Cpath d='M13 22 L25 22 L28 48 L21 72 L15 72 L19 48 L12 46 L6 70 L0 68 L9 43 Z'/%3E%3Cline x1='29' y1='29' x2='36' y2='74' stroke='%231d3d34' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-  --bubble-assistant-bg: rgba(252, 254, 253, 0.93);
+  --chat-bg-scene: var(--screen-bg-photo);
+  --bubble-assistant-bg: rgba(252, 254, 253, 0.94);
   --bubble-user-bg: rgba(222, 242, 234, 0.95);
   --bubble-user-border: #b3dacb;
   --needs-you-bg: #fdf8eb;
   --needs-you-border: #e7d6ab;
   --danger: #b91c1c;
-  --header-bg: linear-gradient(135deg, #247761 0%, #328d75 100%);
+  --header-bg: linear-gradient(135deg, #1b5848 0%, #287a65 100%);
   --header-text: #ffffff;
   --line: #d4e0da;
   --line-strong: #9cb5aa;
   --focus-ring: rgba(36, 119, 97, 0.22);
-  --shadow-page: 0 20px 48px -18px rgba(24, 62, 51, 0.16), 0 4px 12px rgba(24, 62, 51, 0.04);
-  --shadow-card: 0 3px 12px rgba(24, 62, 51, 0.07);
-  --shadow-card-hover: 0 10px 24px -8px rgba(24, 62, 51, 0.15);
-  --shadow-button: 0 3px 10px rgba(36, 119, 97, 0.22);
+  --shadow-page: 0 28px 64px -14px rgba(0, 0, 0, 0.65), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.18);
+  --shadow-card-hover: 0 12px 26px -6px rgba(0, 0, 0, 0.28);
+  --shadow-button: 0 3px 10px rgba(36, 119, 97, 0.24);
 }
 
-/* 3. Canyon Sunset (.theme-sunset) — Golden-hour ridge expedition */
+/* 3. Alpine Dusk Ridge (.theme-sunset) — Summit hiker at sunset */
 .theme-sunset,
 [data-theme="sunset"] {
   color-scheme: light;
-  --bg-canvas: #f8f0ea;
-  --bg-canvas-accent:
-    radial-gradient(circle at 84% 12%, rgba(217, 95, 59, 0.12), transparent 46%),
-    radial-gradient(circle at 14% 88%, rgba(235, 165, 92, 0.14), transparent 44%);
+  --bg-canvas: #140c0a;
+  --screen-bg-photo: url("/themes/sunset.jpg");
+  --screen-bg-overlay: linear-gradient(
+    180deg,
+    rgba(16, 10, 12, 0.44) 0%,
+    rgba(22, 12, 10, 0.5) 52%,
+    rgba(14, 8, 7, 0.72) 100%
+  );
   --surface: #fffdfb;
   --surface-soft: #fcf6f1;
-  --surface-muted: #f4e6dc;
+  --surface-muted: #1b1110;
   --surface-hover: #f9ede4;
   --text: #321f18;
   --text-muted: #725447;
@@ -171,71 +187,75 @@
   --accent-contrast: #ffffff;
   --chat-bg-overlay: linear-gradient(
     180deg,
-    rgba(254, 246, 239, 0.62) 0%,
-    rgba(250, 236, 224, 0.48) 52%,
-    rgba(248, 234, 222, 0.72) 100%
+    rgba(18, 11, 12, 0.42) 0%,
+    rgba(24, 13, 11, 0.34) 52%,
+    rgba(15, 9, 8, 0.62) 100%
   );
-  --chat-bg-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='sun' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f7d8c4'/%3E%3Cstop offset='52%25' stop-color='%23f4b892'/%3E%3Cstop offset='100%25' stop-color='%23e28b64'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23sun)'/%3E%3Ccircle cx='600' cy='255' r='82' fill='%23fff2cf' opacity='0.82'/%3E%3Cpath d='M0 445 L210 315 L440 420 L690 270 L950 400 L1200 295 L1200 800 L0 800 Z' fill='%23d47d58' opacity='0.52'/%3E%3Cpath d='M0 545 L280 440 L560 535 L860 415 L1200 505 L1200 800 L0 800 Z' fill='%23ad5134' opacity='0.54'/%3E%3Cpath d='M0 645 Q360 580 720 635 T1200 605 L1200 800 L0 800 Z' fill='%23783321' opacity='0.52'/%3E%3Cg transform='translate(515 478)' fill='%234a1f14' opacity='0.78'%3E%3Ccircle cx='16' cy='10' r='8'/%3E%3Crect x='2' y='20' width='11' height='22' rx='4' transform='rotate(-6 7 28)'/%3E%3Cpath d='M12 20 L23 20 L25 46 L20 68 L14 68 L17 46 L11 45 L5 67 L0 65 L8 42 Z'/%3E%3Cline x1='26' y1='25' x2='33' y2='69' stroke='%234a1f14' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E");
-  --bubble-assistant-bg: rgba(255, 252, 248, 0.93);
+  --chat-bg-scene: var(--screen-bg-photo);
+  --bubble-assistant-bg: rgba(255, 252, 248, 0.94);
   --bubble-user-bg: rgba(252, 229, 213, 0.95);
   --bubble-user-border: #eabca0;
   --needs-you-bg: #fff5ea;
   --needs-you-border: #edc6a4;
   --danger: #b91c1c;
-  --header-bg: linear-gradient(135deg, #a83f22 0%, #d45d3a 100%);
+  --header-bg: linear-gradient(135deg, #98361c 0%, #c75332 100%);
   --header-text: #ffffff;
   --line: #ebd6c7;
   --line-strong: #c49f88;
   --focus-ring: rgba(194, 77, 45, 0.22);
-  --shadow-page: 0 20px 46px -16px rgba(96, 40, 22, 0.18);
-  --shadow-card: 0 3px 12px rgba(96, 40, 22, 0.08);
-  --shadow-card-hover: 0 10px 22px -6px rgba(96, 40, 22, 0.16);
-  --shadow-button: 0 3px 10px rgba(194, 77, 45, 0.24);
+  --shadow-page: 0 28px 64px -14px rgba(0, 0, 0, 0.68), 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.2);
+  --shadow-card-hover: 0 12px 26px -6px rgba(0, 0, 0, 0.3);
+  --shadow-button: 0 3px 10px rgba(194, 77, 45, 0.26);
 }
 
-/* 4. Himalayan Night Camp (.theme-night / .theme-midnight) — Twilight riverside camp */
+/* 4. Himalayan Night Camp (.theme-night / .theme-midnight) — Starry mountain peaks */
 .theme-night,
 [data-theme="night"],
 .theme-midnight,
 [data-theme="midnight"] {
   color-scheme: dark;
-  --bg-canvas: #0b1216;
-  --bg-canvas-accent:
-    radial-gradient(circle at 15% 10%, rgba(52, 211, 153, 0.1), transparent 45%),
-    radial-gradient(circle at 85% 90%, rgba(56, 189, 248, 0.09), transparent 45%);
-  --surface: #141e24;
-  --surface-soft: #1a262d;
-  --surface-muted: #0f171c;
-  --surface-hover: #213039;
+  --bg-canvas: #070b12;
+  --screen-bg-photo: url("/themes/night.jpg");
+  --screen-bg-overlay: linear-gradient(
+    180deg,
+    rgba(5, 8, 16, 0.36) 0%,
+    rgba(6, 10, 18, 0.44) 52%,
+    rgba(4, 7, 14, 0.68) 100%
+  );
+  --surface: #131c23;
+  --surface-soft: #18232c;
+  --surface-muted: #0b1118;
+  --surface-hover: #202e38;
   --text: #eaf3f0;
   --text-muted: #98aeb1;
   --accent: #32c896;
   --accent-hover: #25ad80;
-  --accent-soft: rgba(50, 200, 150, 0.15);
+  --accent-soft: rgba(50, 200, 150, 0.16);
   --accent-contrast: #072219;
   --chat-bg-overlay: linear-gradient(
     180deg,
-    rgba(11, 19, 24, 0.56) 0%,
-    rgba(13, 23, 29, 0.44) 52%,
-    rgba(10, 17, 22, 0.68) 100%
+    rgba(6, 10, 18, 0.44) 0%,
+    rgba(8, 12, 22, 0.34) 52%,
+    rgba(5, 8, 15, 0.64) 100%
   );
-  --chat-bg-scene: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='n' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%230d1924'/%3E%3Cstop offset='55%25' stop-color='%23162b38'/%3E%3Cstop offset='100%25' stop-color='%23102026'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='800' fill='url(%23n)'/%3E%3Cg fill='%23e8f6ff' opacity='0.55'%3E%3Ccircle cx='180' cy='110' r='2'/%3E%3Ccircle cx='340' cy='80' r='1.6'/%3E%3Ccircle cx='520' cy='140' r='2'/%3E%3Ccircle cx='780' cy='95' r='1.8'/%3E%3Ccircle cx='960' cy='135' r='2.2'/%3E%3Ccircle cx='1060' cy='75' r='1.5'/%3E%3C/g%3E%3Ccircle cx='880' cy='155' r='34' fill='%23dfeef7' opacity='0.24'/%3E%3Cpath d='M0 455 L210 275 L430 405 L680 235 L950 385 L1200 285 L1200 800 L0 800 Z' fill='%231e3946' opacity='0.78'/%3E%3Cpath d='M0 560 L260 445 L560 545 L880 425 L1200 520 L1200 800 L0 800 Z' fill='%23152a33' opacity='0.88'/%3E%3Cpath d='M0 665 Q360 615 720 660 T1200 635 L1200 800 L0 800 Z' fill='%230e1c22' opacity='0.94'/%3E%3Cg transform='translate(520 538)'%3E%3Cpolygon points='55,0 0,68 110,68' fill='%23f59e0b' opacity='0.85'/%3E%3Cpolygon points='55,14 28,68 82,68' fill='%23fde68a' opacity='0.75'/%3E%3Ccircle cx='145' cy='46' r='6' fill='%23fb923c' opacity='0.78'/%3E%3Ccircle cx='145' cy='46' r='18' fill='%23f59e0b' opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
-  --bubble-assistant-bg: rgba(23, 35, 42, 0.9);
-  --bubble-user-bg: rgba(20, 62, 52, 0.92);
+  --chat-bg-scene: var(--screen-bg-photo);
+  --bubble-assistant-bg: rgba(18, 27, 35, 0.88);
+  --bubble-user-bg: rgba(17, 56, 48, 0.92);
   --bubble-user-border: #2a6657;
   --needs-you-bg: #262218;
   --needs-you-border: #5a4b25;
   --danger: #f87171;
   --recording: #f87171;
   --recording-soft: rgba(248, 113, 113, 0.16);
-  --header-bg: linear-gradient(135deg, #122926 0%, #19423a 100%);
+  --header-bg: linear-gradient(135deg, #102424 0%, #173c36 100%);
   --header-text: #eef9f5;
   --line: #283740;
   --line-strong: #3f5561;
   --focus-ring: rgba(50, 200, 150, 0.28);
-  --shadow-page: 0 24px 56px -14px rgba(0, 0, 0, 0.65);
-  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.34);
-  --shadow-card-hover: 0 12px 26px -6px rgba(0, 0, 0, 0.5);
+  --shadow-page: 0 28px 68px -14px rgba(0, 0, 0, 0.82);
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.36);
+  --shadow-card-hover: 0 12px 28px -6px rgba(0, 0, 0, 0.54);
   --shadow-button: 0 3px 12px rgba(50, 200, 150, 0.26);
 }
 
@@ -280,10 +300,14 @@
 
 body {
   margin: 0;
+  min-height: 100dvh;
   color: var(--text);
   background-color: var(--bg-canvas);
-  background-image: var(--bg-canvas-accent);
-  background-attachment: fixed;
+  background-image: var(--screen-bg-overlay), var(--screen-bg-photo);
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
+  background-attachment: fixed, fixed;
   -webkit-font-smoothing: antialiased;
   transition: background-color var(--dur-theme) var(--ease-ui), color var(--dur-theme) var(--ease-ui);
 }
@@ -763,8 +787,8 @@ summary:hover {
   background-color: var(--surface-muted);
   background-image: var(--chat-bg-overlay), var(--chat-bg-scene);
   background-size: cover, cover;
-  background-position: center, center bottom;
-  background-repeat: no-repeat;
+  background-position: center, center;
+  background-repeat: no-repeat, no-repeat;
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
@@ -1295,9 +1319,13 @@ summary:hover {
 }
 
 @media (min-width: 48rem) {
+  body {
+    padding: 2rem 1rem;
+  }
+
   .page {
-    margin-block: 2rem;
-    border: 1px solid var(--line);
+    margin-block: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-page);
     box-shadow: var(--shadow-page);
     overflow: hidden;
