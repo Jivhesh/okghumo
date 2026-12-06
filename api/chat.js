@@ -178,12 +178,20 @@ export default async function handler(req, res) {
         ? `${basePrompt}\n\nIMPORTANT: Respond to the customer in ${language}.`
         : basePrompt;
 
-    const rawModelText = await callGeminiWithRetry({ systemPrompt, history, message });
+    let rawModelText = '';
+    try {
+      rawModelText = await callGeminiWithRetry({ systemPrompt, history, message });
+    } catch (geminiErr) {
+      console.error('Gemini fallback triggered:', geminiErr?.message || geminiErr);
+    }
     const parsed = safeParseModelJson(rawModelText);
 
-    let reply =
-      parsed?.reply ||
-      'Thanks for reaching out! Our team has noted your message and will get back to you shortly.';
+    const activityNames = (activities || []).map((a) => `${a.name} (₹${a.price_inr})`).join(', ');
+    const fallbackReply = activityNames
+      ? `Hey there! Welcome to ${operator.name} in ${operator.location}. We offer ${activityNames}. Which adventure or time-slot would you like to check?`
+      : `Hey there! Welcome to ${operator.name} in ${operator.location}. How can I help you plan your adventure today?`;
+
+    let reply = parsed?.reply || fallbackReply;
     let wantsHuman = Boolean(parsed?.wants_human);
     const enquiryMeta = parsed?.enquiry && typeof parsed.enquiry === 'object' ? parsed.enquiry : {};
     let status = VALID_STATUSES.has(enquiryMeta.status) ? enquiryMeta.status : 'answered';
