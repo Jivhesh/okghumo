@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router";
+import { ThemeSettingsPanel, ThemeToggle, useTheme } from "./ThemeSettings";
 
 export default function TempDashboard() {
+  const { theme, corners } = useTheme();
   const [health, setHealth] = useState("checking...");
   const [enquiriesCount, setEnquiriesCount] = useState(null);
 
@@ -21,43 +23,40 @@ export default function TempDashboard() {
   }, []);
 
   return (
-    <main className="page" style={{ maxWidth: "600px", margin: "0 auto", padding: "16px" }}>
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "20px" }}>
+    <main className={`page dashboard theme-${theme} corners-${corners}`}>
+      <header>
         <div>
-          <h1 style={{ fontSize: "1.4rem", margin: "0 0 4px" }}>Temporary Dashboard</h1>
-          <p style={{ margin: 0, opacity: 0.75, fontSize: "0.95rem" }}>
+          <h1>Temporary Dashboard</h1>
+          <p className="header-subtitle">
             Workflow check · RiverRush Adventures
           </p>
         </div>
-        <Link to="/chat" style={{ fontSize: "0.95rem" }}>
-          Back to Chat
-        </Link>
+        <div className="header-actions">
+          <Link to="/chat" className="header-link">
+            Back to Chat
+          </Link>
+          <ThemeToggle />
+        </div>
       </header>
+      <ThemeSettingsPanel />
 
-      <section
-        style={{
-          display: "grid",
-          gap: "12px",
-          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-          marginBottom: "20px",
-        }}
-      >
-        <div style={{ border: "1px solid #d1d5db", borderRadius: "10px", padding: "14px" }}>
-          <div style={{ fontSize: "0.85rem", opacity: 0.7 }}>API Health</div>
-          <strong style={{ fontSize: "1.2rem" }}>{health}</strong>
+      <section className="stat-grid">
+        <div className="stat-card">
+          <div className="stat-label">API Health</div>
+          <strong className="stat-value">{health}</strong>
         </div>
 
-        <div style={{ border: "1px solid #d1d5db", borderRadius: "10px", padding: "14px" }}>
-          <div style={{ fontSize: "0.85rem", opacity: 0.7 }}>Enquiries Loaded</div>
-          <strong style={{ fontSize: "1.2rem" }}>
+        <div className="stat-card">
+          <div className="stat-label">Enquiries Loaded</div>
+          <strong className="stat-value">
             {enquiriesCount === null ? "loading..." : enquiriesCount}
           </strong>
         </div>
       </section>
 
-      <nav style={{ display: "flex", gap: "12px" }}>
-        <Link to="/chat">Open Chat</Link>
-        <Link to="/dashboard">Open Operator Dashboard</Link>
+      <nav className="dashboard-nav">
+        <Link to="/chat" className="nav-pill">Open Chat</Link>
+        <Link to="/dashboard" className="nav-pill">Open Operator Dashboard</Link>
       </nav>
     </main>
   );
